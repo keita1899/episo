@@ -32,6 +32,13 @@ alwaysApply: false
 - 不要な再レンダリングを避けるため `useMemo`、`useCallback` を適切に使用
 - Fragment は `<>` 短縮構文を使用
 
+## フォーム
+
+- フォームの実装には React Hook Form を使用する
+- バリデーションには Zod を使用し、`zodResolver` で React Hook Form と統合する
+- フォームスキーマは `z.object()` で定義し、適切なバリデーションルールを設定する
+- エラーメッセージは `formState.errors` から取得して表示する
+
 ## Supabase 連携
 
 - クライアントコンポーネントでは `lib/supabase/client.ts` の `createClient()` を使用
