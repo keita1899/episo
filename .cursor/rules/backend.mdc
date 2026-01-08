@@ -1,0 +1,47 @@
+---
+description: Supabase バックエンドのデータベース操作、認証、セキュリティに関するルール
+globs: lib/supabase/**/*.ts, app/**/route.ts
+alwaysApply: false
+---
+
+## Supabase クライアント
+
+- クライアントコンポーネントでは `lib/supabase/client.ts` の `createClient()` を使用
+- サーバーコンポーネント・Route Handlers では `lib/supabase/server.ts` の `createClient()` を使用
+- クライアントは関数内で毎回作成する（グローバル変数に保存しない）
+- 環境変数は `NEXT_PUBLIC_SUPABASE_URL` と `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` を使用
+
+## データベース操作
+
+- クエリは Supabase クライアントのメソッドチェーンで記述
+- エラーハンドリングは `Result` パターンまたは try-catch で実装
+- RLS (Row Level Security) ポリシーを適切に設定
+- 大量データの取得はページネーションを使用
+
+## 認証
+
+- 認証状態は `supabase.auth.getUser()` または `supabase.auth.getSession()` で取得
+- サーバーサイドでは `createClient()` で取得したクライアントから認証情報を取得
+- 認証が必要なページは `app/protected/` ディレクトリに配置
+- 認証エラーは適切にハンドリングし、ユーザーに分かりやすいメッセージを表示
+
+## Route Handlers
+
+- API ルートは `app/**/route.ts` で定義
+- HTTP メソッドは `GET`, `POST`, `PUT`, `DELETE` などの関数で実装
+- レスポンスは `Response` オブジェクトを返す
+- エラーは適切な HTTP ステータスコードを返す
+
+## セキュリティ
+
+- 環境変数は `.env.local` に保存し、`.gitignore` に含める
+- 機密情報はサーバーサイドでのみ処理
+- RLS ポリシーでデータアクセスを制御
+- SQL インジェクション対策: Supabase のクエリビルダーを使用（生の SQL は避ける）
+
+## パフォーマンス
+
+- 必要なカラムのみを選択（`select()` で指定）
+- インデックスを適切に設定
+- キャッシュを活用（Next.js のキャッシュ機能と Supabase のキャッシュ）
+- リアルタイム機能は必要な場合のみ使用
